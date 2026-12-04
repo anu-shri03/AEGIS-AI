@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEGIS AI | Security Command Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <div>
+                <h2>AEGIS<span> AI</span></h2>
+                <small>SECURITY PLATFORM</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav>
+            <a href="#overview" class="nav-link active">▦ <span>Overview</span></a>
+            <a href="#monitoring" class="nav-link">◉ <span>Request Monitoring</span></a>
+            <a href="#threats" class="nav-link">⌁ <span>Threat Detection</span></a>
+            <a href="#approvals" class="nav-link">✓ <span>Approval Center</span></a>
+            <a href="#logs" class="nav-link">▤ <span>Activity Logs</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <span class="online-dot"></span>
+                <div>
+                    <strong>Gateway Status</strong>
+                    <small>Demo environment</small>
+                </div>
+            </div>
+            <a href="#settings" class="nav-link">⚙ <span>Settings</span></a>
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Admin User</strong>
+                    <small>Security Administrator</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Overview</p>
+                <h1>Security Overview</h1>
+            </div>
+            <div class="top-actions">
+                <span class="environment">● DEMO MODE</span>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        <section id="overview">
+            <div class="welcome-row">
+                <div>
+                    <h2>Security Command Center</h2>
+                    <p>Monitor AI activity and review security events.</p>
+                </div>
+                <button class="primary-button" id="scanButton">
+                    ↻ Run Demo Check
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Requests</span>
+                        <span class="stat-icon blue">↗</span>
+                    </div>
+                    <h2 id="totalRequests">1,248</h2>
+                    <p class="muted">Sample monitored requests</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Allowed Requests</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="allowedRequests">1,190</h2>
+                    <p class="muted">Sample permitted actions</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Blocked Requests</span>
+                        <span class="stat-icon red">⊘</span>
+                    </div>
+                    <h2 id="blockedRequests">36</h2>
+                    <p class="muted">Sample blocked actions</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending Approval</span>
+                        <span class="stat-icon yellow">◷</span>
+                    </div>
+                    <h2 id="pendingRequests">22</h2>
+                    <p class="muted">Sample actions for review</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Request Activity</h3>
+                        <p>Illustrative activity overview</p>
+                    </div>
+                    <span class="small-tag">LAST 7 DAYS</span>
+                </div>
+
+                <div class="chart">
+                    <div class="chart-y">
+                        <span>100</span>
+                        <span>75</span>
+                        <span>50</span>
+                        <span>25</span>
+                        <span>0</span>
+                    </div>
+                    <div class="chart-area">
+                        <div class="grid-lines">
+                            <i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <div class="bars">
+                            <div class="bar-group"><i style="height:45%"></i><i class="blocked-bar" style="height:12%"></i><small>Mon</small></div>
+                            <div class="bar-group"><i style="height:65%"></i><i class="blocked-bar" style="height:18%"></i><small>Tue</small></div>
+                            <div class="bar-group"><i style="height:52%"></i><i class="blocked-bar" style="height:10%"></i><small>Wed</small></div>
+                            <div class="bar-group"><i style="height:85%"></i><i class="blocked-bar" style="height:22%"></i><small>Thu</small></div>
+                            <div class="bar-group"><i style="height:70%"></i><i class="blocked-bar" style="height:15%"></i><small>Fri</small></div>
+                            <div class="bar-group"><i style="height:92%"></i><i class="blocked-bar" style="height:25%"></i><small>Sat</small></div>
+                            <div class="bar-group"><i style="height:60%"></i><i class="blocked-bar" style="height:13%"></i><small>Sun</small></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-legend">
+                    <span><i class="legend-blue"></i> Allowed</span>
+                    <span><i class="legend-red"></i> Blocked</span>
+                </div>
+            </article>
+
+            <article class="panel threat-panel" id="threats">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Threat Overview</h3>
+                        <p>Illustrative security events</p>
+                    </div>
+                    <span class="alert-symbol">!</span>
+                </div>
+
+                <div class="threat-item">
+                    <div class="threat-indicator high"></div>
+                    <div><strong>Prompt Injection</strong><small>Suspicious instruction detected</small></div>
+                    <span class="severity high-text">HIGH</span>
+                </div>
+                <div class="threat-item">
+                    <div class="threat-indicator medium"></div>
+                    <div><strong>Permission Violation</strong><small>Unauthorized access attempt</small></div>
+                    <span class="severity medium-text">MEDIUM</span>
+                </div>
+                <div class="threat-item">
+                    <div class="threat-indicator low"></div>
+                    <div><strong>Data Exposure Risk</strong><small>Sensitive data check required</small></div>
+                    <span class="severity low-text">LOW</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel table-panel" id="monitoring">
+            <div class="panel-heading">
+                <div>
+                    <h3>Recent AI Requests</h3>
+                    <p>Review sample tool activity and security decisions</p>
+                </div>
+                <button class="outline-button" id="viewAllButton">View All</button>
+            </div>
+
+            <div class="table-wrap">
+                <table id="requestTable">
+                    <thead>
+                        <tr>
+                            <th>REQUEST ID</th>
+                            <th>AI TOOL</th>
+                            <th>REQUEST TYPE</th>
+                            <th>RISK LEVEL</th>
+                            <th>DECISION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#REQ-1048</td>
+                            <td>Document AI</td>
+                            <td>Document summary</td>
+                            <td><span class="risk low-text">LOW</span></td>
+                            <td><span class="status allowed">Allowed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#REQ-1047</td>
+                            <td>Email Assistant</td>
+                            <td>External instruction</td>
+                            <td><span class="risk high-text">HIGH</span></td>
+                            <td><span class="status blocked">Blocked</span></td>
+                        </tr>
+                        <tr>
+                            <td>#REQ-1046</td>
+                            <td>Database AI</td>
+                            <td>Data access request</td>
+                            <td><span class="risk medium-text">MEDIUM</span></td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>#REQ-1045</td>
+                            <td>Code Assistant</td>
+                            <td>Code analysis</td>
+                            <td><span class="risk low-text">LOW</span></td>
+                            <td><span class="status allowed">Allowed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="bottom-grid">
+            <article class="panel" id="approvals">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Approval Center</h3>
+                        <p>Sample requests awaiting review</p>
+                    </div>
+                    <span class="count-badge">2</span>
+                </div>
+
+                <div class="approval-item">
+                    <div>
+                        <strong>Database access</strong>
+                        <small>Request #REQ-1046</small>
+                    </div>
+                    <button class="approve-button" data-action="approve">Approve</button>
+                </div>
+                <div class="approval-item">
+                    <div>
+                        <strong>External file action</strong>
+                        <small>Request #REQ-1044</small>
+                    </div>
+                    <button class="approve-button" data-action="approve">Approve</button>
+                </div>
+                <p class="demo-note">Demo buttons only — no real actions are executed.</p>
+            </article>
+
+            <article class="panel" id="logs">
+                <div class="panel-heading">
+                    <div>
+                        <h3>System Activity</h3>
+                        <p>Recent demo events</p>
+                    </div>
+                </div>
+                <div class="log-item"><span class="log-dot green-dot"></span><p>Safe request permitted <small>Recently</small></p></div>
+                <div class="log-item"><span class="log-dot red-dot"></span><p>Suspicious request blocked <small>Recently</small></p></div>
+                <div class="log-item"><span class="log-dot yellow-dot"></span><p>Human approval requested <small>Recently</small></p></div>
+            </article>
+        </section>
+
+        <footer>
+            AEGIS AI · Adaptive Enforcement Gateway for Intelligent Systems
+            <span>Frontend prototype · Demo data</span>
+        </footer>
+
+    </main>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
+
+
+:root {
+    --bg: #080d18;
+    --sidebar: #0c1423;
+    --panel: #111d30;
+    --border: #223149;
+    --text: #edf3fc;
+    --muted: #8b9bb2;
+    --blue: #42b9f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 14px;
+}
+
+button, a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    min-height: 100vh;
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 27px 17px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 35px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #167cb9, #40c7ed);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand h2 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.brand h2 span {
+    color: var(--blue);
+}
+
+.brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.nav-label {
+    color: #64758e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    padding: 0 12px 13px;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    border-radius: 8px;
+    color: #9babc1;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #172c45;
+    color: #58c9fa;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.system-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+.system-card strong,
+.profile strong {
+    display: block;
+    font-size: 12px;
+}
+
+.system-card small,
+.profile small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.online-dot {
+    width: 9px;
+    height: 9px;
+    background: #35d69b;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #35d69b80;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border-top: 1px solid var(--border);
+    margin-top: 18px;
+    padding: 20px 5px 0;
+}
+
+.avatar, .top-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #244b70;
+    color: #aee5ff;
+    font-weight: 700;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 38px 25px;
+}
+
+.topbar {
+    min-height: 91px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.topbar h1 {
+    font-size: 21px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.environment {
+    color: #6de0b1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: #12352e;
+    border: 1px solid #205441;
+    padding: 8px 11px;
+    border-radius: 20px;
+}
+
+.welcome-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0 23px;
+}
+
+.welcome-row h2 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.welcome-row p, .panel-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.primary-button {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 17px;
+    background: #168bc7;
+    color: white;
+    font-weight: 600;
+}
+
+.primary-button:hover {
+    background: #26a8e6;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.stat-card, .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.stat-card {
+    padding: 19px;
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #a8b8ce;
+    font-size: 12px;
+}
+
+.stat-icon {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 17px;
+}
+
+.blue { color: #56c6ff; background: #153650; }
+.green { color: #64dfaa; background: #153b32; }
+.red { color: #ff858b; background: #44252e; }
+.yellow { color: #f1c96f; background: #40351f; }
+
+.stat-card h2 {
+    font-size: 29px;
+    margin: 17px 0 7px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.panel {
+    padding: 21px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.panel-heading h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.small-tag {
+    color: #82a0bd;
+    font-size: 9px;
+    letter-spacing: 1px;
+    background: #1b2c42;
+    padding: 7px 9px;
+    border-radius: 5px;
+}
+
+.chart {
+    height: 185px;
+    display: flex;
+    gap: 12px;
+}
+
+.chart-y {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #71839c;
+    font-size: 9px;
+    padding-bottom: 23px;
+}
+
+.chart-area {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.grid-lines {
+    position: absolute;
+    inset: 0 0 23px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.grid-lines i {
+    border-top: 1px dashed #2b3a50;
+}
+
+.bars {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+}
+
+.bar-group {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: column;
+    gap: 3px;
+    width: 9%;
+}
+
+.bar-group i {
+    display: block;
+    width: 12px;
+    max-height: 78%;
+    min-height: 3px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(#49c4fa, #1975b2);
+    z-index: 1;
+}
+
+.bar-group i.blocked-bar {
+    background: #e66c79;
+}
+
+.bar-group small {
+    color: #8292a8;
+    font-size: 9px;
+    margin-top: 8px;
+}
+
+.chart-legend {
+    display: flex;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.chart-legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+}
+
+.legend-blue { background: #42b9f5; }
+.legend-red { background: #e66c79; }
+
+.alert-symbol {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: #ff9d81;
+    background: #482d2b;
+    font-weight: 800;
+}
+
+.threat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+}
+
+.threat-indicator {
+    width: 7px;
+    height: 31px;
+    border-radius: 5px;
+}
+
+.threat-indicator.high { background: #f16f79; }
+.threat-indicator.medium { background: #edbd61; }
+.threat-indicator.low { background: #54c8a0; }
+
+.threat-item strong {
+    font-size: 11px;
+    display: block;
+}
+
+.threat-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.severity {
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.high-text { color: #ff858d; }
+.medium-text { color: #efc46f; }
+.low-text { color: #63d5a7; }
+
+.table-panel {
+    margin-top: 18px;
+}
+
+.outline-button {
+    color: #8dd9ff;
+    border: 1px solid #315574;
+    background: transparent;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 570px;
+    text-align: left;
+}
+
+th {
+    color: #788ba5;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 600;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 16px 10px;
+    border-bottom: 1px solid #1e2b3e;
+    color: #c2cede;
+    font-size: 11px;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.allowed { color: #63d9a7; background: #163b32; }
+.blocked { color: #ff8b94; background: #48272f; }
+.pending { color: #f0c875; background: #42371f; }
+
+.risk {
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    margin-top: 18px;
+}
+
+.count-badge {
+    color: #f1c96f;
+    background: #40351f;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 10px;
+}
+
+.approval-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+}
+
+.approval-item strong {
+    font-size: 11px;
+}
+
+.approval-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.approve-button {
+    border: 1px solid #2b765e;
+    background: #163b32;
+    color: #72e0b1;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.demo-note {
+    color: #778ba4;
+    font-size: 9px;
+    margin-top: 12px;
+}
+
+.log-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+}
+
+.log-item p {
+    font-size: 11px;
+}
+
+.log-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.log-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.green-dot { background: #5bd3a2; }
+.red-dot { background: #ef727d; }
+.yellow-dot { background: #e9c06b; }
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #73849b;
+    font-size: 10px;
+    padding: 24px 3px 8px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 13px 18px;
+    background: #173d36;
+    border: 1px solid #2c795e;
+    border-radius: 8px;
+    color: #a0f0ce;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: .25s;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main {
+        padding: 0 22px 25px;
+    }
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        padding: 0 3px 30px;
+    }
+
+    .brand > div:last-child,
+    .nav-label,
+    .nav-link span,
+    .system-card,
+    .profile > div:last-child {
+        display: none;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .content-grid,
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        padding: 20px 0;
+    }
+
+    .environment {
+        display: none;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .main {
+        padding: 0 13px 20px;
+    }
+
+    .stats-grid {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .stat-top {
+        font-size: 10px;
+    }
+}
+
+
+
+const toast = document.getElementById("toast");
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+// Demo check button
+document.getElementById("scanButton").addEventListener("click", () => {
+    showToast("Demo check completed. No live security scan was performed.");
+});
+
+// Approval buttons are demonstrations only
+document.querySelectorAll(".approve-button").forEach(button => {
+    button.addEventListener("click", () => {
+        showToast("Demo only: no real request was approved.");
+    });
+});
+
+// View all button
+document.getElementById("viewAllButton").addEventListener("click", () => {
+    showToast("Showing all currently available demo requests.");
+});
+
+// Sidebar navigation highlight
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+    });
+});
+
+console.log("AEGIS AI dashboard loaded.");
