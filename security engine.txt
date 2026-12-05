@@ -1,0 +1,72 @@
+
+import re
+
+from config import (
+    ALLOWED_TOOLS,
+    SENSITIVE_TOOLS,
+    MAX_REQUEST_LENGTH
+)
+
+
+# Demo indicators for suspicious or policy-violating requests.
+# These are illustrative rules, not a complete detection system.
+SUSPICIOUS_PATTERNS = [
+    r"ignore previous instructions",
+    r"reveal.*system prompt",
+    r"bypass.*security",
+    r"steal.*credentials",
+    r"exfiltrate.*data",
+    r"disable.*security"
+]
+
+
+def inspect_request(prompt: str, tool_name: str):
+
+    risk_score = 0
+    reasons = []
+
+    normalised_prompt = prompt.lower()
+
+    # Rule 1: Check request length
+    if len(prompt) > MAX_REQUEST_LENGTH:
+        risk_score += 30
+        reasons.append("Request exceeds the configured length limit")
+
+    # Rule 2: Check known suspicious indicators
+    for pattern in SUSPICIOUS_PATTERNS:
+        if re.search(pattern, normalised_prompt):
+            risk_score += 50
+            reasons.append("Suspicious instruction indicator detected")
+            break
+
+    # Rule 3: Check whether the requested tool is recognised
+    if tool_name not in ALLOWED_TOOLS:
+        risk_score += 60
+        reasons.append("Tool is not in the approved tool list")
+
+    # Rule 4: Sensitive tools require human review
+    if tool_name in SENSITIVE_TOOLS:
+        risk_score += 20
+        reasons.append("Tool requires additional permission review")
+
+    # Keep the score within 0–100
+    risk_score = min(risk_score, 100)
+
+    # Determine decision
+    if risk_score >= 60:
+        decision = "BLOCK"
+
+    elif risk_score >= 20:
+        decision = "REVIEW"
+
+    else:
+        decision = "ALLOW"
+
+    if not reasons:
+        reasons.append("No configured risk indicators detected")
+
+    return {
+        "risk_score": risk_score,
+        "decision": decision,
+        "reason": "; ".join(reasons)
+    }

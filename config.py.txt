@@ -1,0 +1,30 @@
+
+from pathlib import Path
+
+PROJECT_DIR = Path(__file__).resolve().parent
+LOG_DIR = PROJECT_DIR / "logs"
+LOG_FILE = LOG_DIR / "security_events.json"
+
+APP_NAME = "AEGIS AI Security Gateway"
+APP_VERSION = "1.0.0"
+
+# Prototype limits
+MAX_REQUEST_LENGTH = 5000
+
+# Tools that the prototype recognises
+ALLOWED_TOOLS = {
+    "search",
+    "calculator",
+    "summarizer",
+    "file_reader"
+}
+
+# Tools that require human review
+SENSITIVE_TOOLS = {
+    "file_reader"
+}
+
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+if not LOG_FILE.exists():
+    LOG_FILE.write_text("[]", encoding="utf-8")

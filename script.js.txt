@@ -1,0 +1,41 @@
+
+const toast = document.getElementById("toast");
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+// Demo check button
+document.getElementById("scanButton").addEventListener("click", () => {
+    showToast("Demo check completed. No live security scan was performed.");
+});
+
+// Approval buttons are demonstrations only
+document.querySelectorAll(".approve-button").forEach(button => {
+    button.addEventListener("click", () => {
+        showToast("Demo only: no real request was approved.");
+    });
+});
+
+// View all button
+document.getElementById("viewAllButton").addEventListener("click", () => {
+    showToast("Showing all currently available demo requests.");
+});
+
+// Sidebar navigation highlight
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+    });
+});
+
+console.log("AEGIS AI dashboard loaded.");
